@@ -1,0 +1,319 @@
+/* ============================================================================
+   Loom — global styles & design system
+   ----------------------------------------------------------------------------
+   Edit DESIGN TOKENS in the @theme block below. Tailwind 4 turns each token
+   into a utility (e.g. --color-ink → bg-ink / text-ink) AND a CSS variable
+   (var(--color-ink)) you can use in custom CSS.
+   ========================================================================== */
+
+/* Self-hosted fonts (font-display: swap is baked into Fontsource).
+   Fraunces carries the optical-size axis for that high-contrast display feel. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Color — see brief §4. Names map to Tailwind utilities (bg-ink, text-ivory…). */
+  --color-ink: #161320; /* primary dark background */
+  --color-ink-soft: #231f33; /* raised dark surfaces / cards */
+  --color-ivory: #f7f3ea; /* light bg + primary text on dark */
+  --color-ivory-dim: #e8e2d3; /* secondary text on dark */
+  --color-thread-warm: #ff5c39; /* accent 1 — "human" thread, primary CTA */
+  --color-thread-cool: #7c5cff; /* accent 2 — "machine" thread */
+  --color-muted: #9a93ab; /* tertiary text / labels on INK (6.3:1 — AA ok) */
+  --color-ink-muted: #5b5470; /* muted text on IVORY (6.45:1 — #9a93ab on ivory fails at 2.0:1) */
+
+  /* Type families */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --default-font-family: var(--font-sans);
+
+  /* Fluid display sizes (clamp). Hero H1 ≈ 2.6rem → 5rem. */
+  --text-eyebrow: 0.8125rem; /* 13px mono label */
+  --text-display: clamp(2.6rem, 7vw, 5rem); /* hero h1 */
+  --text-h2: clamp(2rem, 4.5vw, 3.25rem); /* section headings */
+  --text-h3: clamp(1.5rem, 1.1rem + 1.7vw, 2.1rem); /* card / rung titles */
+  --text-h4: clamp(1.25rem, 1rem + 0.9vw, 1.6rem); /* sub-card titles */
+  --text-quote: clamp(1.6rem, 1.1rem + 2.4vw, 2.85rem); /* pull-quotes */
+  --text-stat: clamp(3rem, 2rem + 5vw, 5rem); /* big stat numerals */
+  --text-lead: clamp(1.0625rem, 1.6vw, 1.3125rem); /* lead paragraphs */
+
+  /* Spacing rhythm (8px grid). --spacing-section feeds py-section etc. */
+  --spacing-section: clamp(4.375rem, 9vw, 7.5rem); /* 70 → 120px */
+  --spacing-gutter: clamp(1.25rem, 5vw, 2.5rem); /* page side gutters */
+
+  /* Max content width → max-w-content */
+  --container-content: 73.75rem; /* 1180px */
+  --container-prose: 44rem; /* readable measure for long copy */
+
+  /* Shape */
+  --radius-card: 18px;
+  --radius-panel: 36px; /* large feature panels (32–40px) */
+  --radius-pill: 100px; /* buttons fully rounded */
+
+  /* Motion — reveal easing from brief §4, plus durations */
+  --ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  /* the ONE expressive overshoot — reserve for a single signature reveal (Phase 3) */
+  --ease-anticipate: cubic-bezier(0.3, 0, 0.66, -0.3);
+  --duration-reveal: 700ms;
+  --duration-fast: 180ms;
+  --duration-base: 250ms;
+}
+
+/* ----------------------------------------------------------------------------
+   BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* signature warm→cool gradient — faithful 2-stop (brief §4), for DARK surfaces */
+    --gradient-thread: linear-gradient(
+      100deg,
+      var(--color-thread-warm) 0%,
+      var(--color-thread-cool) 100%
+    );
+    /* darkened variant that still clears ≥3:1 large-text on the ivory section */
+    --gradient-thread-on-light: linear-gradient(100deg, #d63b18 0%, #6a39db 100%);
+
+    /* transparent twins — for edge-fade gradients and dashed-rule gaps */
+    --color-ink-transparent: rgb(22 19 32 / 0);
+    --color-ivory-transparent: rgb(247 243 234 / 0);
+
+    /* hairline rule colors (the editorial backbone) */
+    --hairline-on-dark: rgb(247 243 234 / 0.16);
+    --hairline-on-light: rgb(22 19 32 / 0.14);
+
+    /* full warm→cool spectrum bar (Loom's take on ORYZO's temperature slider) */
+    --gradient-spectrum: linear-gradient(
+      90deg,
+      #ff5c39 0%,
+      #ff6f57 18%,
+      #c150c4 50%,
+      #9b6bff 78%,
+      #7c5cff 100%
+    );
+
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* offset sticky nav so #anchored sections aren't hidden under it */
+    scroll-padding-top: 6rem;
+  }
+
+  /* Smooth anchor scrolling only when motion is welcome (Lenis takes over in Phase 3). */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Display type: serif, optical sizing on, tight tracking, tighter leading. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Keyboard accessibility: a clear, on-brand focus ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-thread-cool);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-thread-warm) 80%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Respect users who reduce motion: neutralise animation, keep content visible. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   COMPONENT-LEVEL HELPERS
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Signature gradient applied to key words. Use .text-thread on DARK surfaces. */
+  .text-thread {
+    background-image: var(--gradient-thread);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* graceful fallback if background-clip:text is unsupported */
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Use on LIGHT (ivory) surfaces — darker stops to keep ≥3:1 large-text contrast. */
+  .text-thread-on-light {
+    background-image: var(--gradient-thread-on-light);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Dashed hairline rule — the editorial backbone. Defaults to the dark-surface
+     color; pass `data-on="light"` on an ivory surface. */
+  .hairline {
+    height: 1px;
+    width: 100%;
+    border: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--hairline-on-dark) 0 3px,
+      transparent 0 7px
+    );
+  }
+  .hairline[data-on='light'] {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--hairline-on-light) 0 3px,
+      transparent 0 7px
+    );
+  }
+  /* Solid quiet divider variant. */
+  .hairline-solid {
+    height: 1px;
+    width: 100%;
+    border: 0;
+    background-color: var(--hairline-on-dark);
+  }
+  .hairline-solid[data-on='light'] {
+    background-color: var(--hairline-on-light);
+  }
+
+  /* ── ORYZO-clone treatments ──────────────────────────────────────────── */
+
+  /* Layered warm→cool "media glow" for hero/feature cards (ORYZO's signature
+     expensive surface). --pulse (0→1) is driven by GSAP in the motion phase. */
+  .media-glow {
+    --pulse: 0.55;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      0 0 14px 3px rgb(255 92 57 / 0.45),
+      0 0 70px 40px rgb(255 92 57 / 0.16),
+      0 0 90px 60px rgb(124 92 255 / 0.14);
+    opacity: calc(0.35 + var(--pulse) * 0.65);
+    filter: saturate(calc(0.7 + var(--pulse) * 0.9));
+  }
+  /* Inset border-glow ring on the card itself. */
+  .media-border {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 4px 2px rgb(255 160 120 / 0.4),
+      inset 0 0 16px 6px rgb(124 92 255 / 0.18);
+  }
+
+  /* Spectrum bar (temperature-slider analog). */
+  .spectrum-bar {
+    background-image: var(--gradient-spectrum);
+    border-radius: var(--radius-pill);
+  }
+
+  /* Horizontal scroll-snap gallery (native now; upgraded to pinned scrub in Phase 3). */
+  .h-gallery {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .h-gallery::-webkit-scrollbar {
+    display: none;
+  }
+  .h-gallery > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  /* Small mono technical caption (ORYZO's footnotes / disclaimers). */
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  /* Editorial eyebrow / label — DM Mono, uppercase, wide tracking. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Skip link — visible only on keyboard focus. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-150%);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}

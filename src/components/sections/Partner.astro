@@ -1,0 +1,49 @@
+---
+import Section from '../Section.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Button from '../Button.astro';
+import { CONTACT } from '../../consts';
+
+// TODO(team): swap mailto for a real form / deck-request endpoint before launch.
+const deckHref = `mailto:${CONTACT.partners}?subject=${encodeURIComponent('Loom — partner deck request')}`;
+const talkHref = `mailto:${CONTACT.partners}?subject=${encodeURIComponent('Talk to the Loom team')}`;
+---
+
+<Section id="partner" tone="ivory" labelledby="partner-heading">
+  <!-- dark inset card on the light section (brief §5) -->
+  <div
+    class="relative isolate overflow-hidden rounded-panel bg-ink px-7 py-12 text-ivory sm:px-12 sm:py-16 lg:px-16"
+  >
+    <div
+      class="absolute inset-x-0 top-0 h-px"
+      style="background-image: var(--gradient-thread)"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-50 blur-3xl"
+      style="background: radial-gradient(circle, rgb(124 92 255 / 0.45), transparent 65%)"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative">
+      <Eyebrow>For partners</Eyebrow>
+      <h2 id="partner-heading" class="mt-5 max-w-[18ch] text-h2 text-balance">
+        Fund a generation of women into the AI economy.
+      </h2>
+      <p class="mt-6 max-w-prose text-lead text-ivory-dim">
+        Partners make Loom free for every learner. Sponsorship delivers
+        measurable impact in women’s advancement, education, and economic
+        participation — with the visibility of a story worth telling. We’d love
+        to show you the plan.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <Button href={deckHref}>
+          Request the partner deck <span aria-hidden="true">→</span>
+        </Button>
+        <Button variant="ghost" href={talkHref}>Talk to the team</Button>
+      </div>
+    </div>
+  </div>
+</Section>

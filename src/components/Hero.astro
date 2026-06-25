@@ -1,0 +1,48 @@
+---
+import ThreadField from './ThreadField.astro';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+---
+
+<section class="relative isolate overflow-hidden bg-ink">
+  <ThreadField />
+
+  <div
+    class="relative z-10 mx-auto flex min-h-dvh max-w-content flex-col justify-center px-gutter pt-32 pb-28"
+  >
+    <!-- Eyebrow -->
+    <Eyebrow>Free AI training for women</Eyebrow>
+
+    <!-- The page's single h1 -->
+    <h1
+      class="mt-6 max-w-[16ch] font-display text-display font-semibold leading-[1.02] tracking-tight"
+    >
+      Women have always <em class="text-thread font-semibold italic">written the&nbsp;code.</em>
+    </h1>
+
+    <!-- Lead -->
+    <p class="mt-7 max-w-prose text-lead leading-relaxed text-ivory-dim">
+      Loom equips women with the AI skills, confidence, and career pathways to
+      move from displaced by technology to leading with it — at no cost.
+    </p>
+
+    <!-- CTAs -->
+    <div class="mt-9 flex flex-wrap items-center gap-4">
+      <Button href="#join">
+        Start learning free <span aria-hidden="true">→</span>
+      </Button>
+      <Button variant="ghost" href="#partner">Become a partner</Button>
+    </div>
+  </div>
+
+  <!-- subtle scroll cue (decorative) -->
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-7 z-10 mx-auto hidden max-w-content px-gutter sm:block"
+    aria-hidden="true"
+  >
+    <span class="eyebrow inline-flex items-center gap-3 text-muted">
+      <span class="scroll-line block h-7 w-px bg-muted/50"></span>
+      Scroll
+    </span>
+  </div>
+</section>

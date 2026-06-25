@@ -1,0 +1,29 @@
+---
+import Section from '../Section.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Button from '../Button.astro';
+import { CONTACT } from '../../consts';
+
+// TODO(team): wire to a real signup form (Formspree/Tally) before launch.
+const learnerHref = `mailto:${CONTACT.learners}?subject=${encodeURIComponent('I’d like to start learning with Loom')}`;
+const partnerHref = `mailto:${CONTACT.partners}?subject=${encodeURIComponent('Potential Loom partner')}`;
+---
+
+<Section id="join" tone="ink" labelledby="join-heading">
+  <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+    <Eyebrow>Take the first step</Eyebrow>
+    <h2 id="join-heading" class="mt-5 text-h2 text-balance">
+      Take your first step into AI — free.
+    </h2>
+    <p class="mt-6 text-lead text-ivory-dim">
+      Tell us where you’re starting from and we’ll point you to the right first
+      rung. No cost, no prerequisites, just a place to begin.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-4">
+      <Button href={learnerHref}>
+        Register your interest <span aria-hidden="true">→</span>
+      </Button>
+      <Button variant="ghost" href={partnerHref}>I’m a potential partner</Button>
+    </div>
+  </div>
+</Section>

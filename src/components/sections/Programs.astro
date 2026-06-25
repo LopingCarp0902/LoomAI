@@ -1,0 +1,62 @@
+---
+import Section from '../Section.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { PROGRAM_RUNGS } from '../../consts';
+
+// Rung numerals progress along the warm→cool thread (human → machine).
+const RUNG_COLORS = ['#FF5C39', '#D35C7B', '#A85CBD', '#7C5CFF'];
+---
+
+<Section id="programs" tone="ink" labelledby="programs-heading">
+  <Eyebrow>The pathway</Eyebrow>
+
+  <h2 id="programs-heading" class="mt-5 max-w-[20ch] text-h2 text-balance">
+    One ladder, from first prompt to AI engineer.
+  </h2>
+
+  <p class="mt-6 max-w-prose text-lead text-ivory-dim">
+    Every woman starts where she is and climbs as far as she wants. No
+    prerequisites, no cost — each rung opens the next.
+  </p>
+
+  <p
+    class="mt-7 inline-flex items-center gap-2 rounded-pill border border-ivory/15 bg-ivory/[0.04] px-4 py-2 text-[0.85rem] text-ivory-dim"
+  >
+    <span aria-hidden="true" class="text-thread-warm">✦</span>
+    Always free for learners — funded by our partners
+  </p>
+
+  <!-- The ladder. data-ladder marks it for the Phase-3 pinned scrub reveal. -->
+  <div class="relative mt-12">
+    <span
+      class="pointer-events-none absolute bottom-0 left-0 top-0 w-0.5 rounded-full opacity-70"
+      style="background: linear-gradient(180deg, var(--color-thread-warm), var(--color-thread-cool))"
+      aria-hidden="true"></span>
+
+    <ol data-ladder>
+      {
+        PROGRAM_RUNGS.map((rung, i) => (
+          <li class="rung" data-rung={i + 1}>
+            <div class="hairline"></div>
+            <div class="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-5 py-7 pl-6 md:grid-cols-[4rem_1fr] md:gap-x-8 md:pl-10">
+              <span
+                class="font-display text-[clamp(2rem,3.2vw,3rem)] font-medium leading-none tabular-nums"
+                style={`color: ${RUNG_COLORS[i]}`}
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="text-h3 font-semibold leading-tight">{rung.name}</h3>
+                <p class="mt-2.5 max-w-prose leading-relaxed text-ivory-dim">
+                  {rung.body}
+                </p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="hairline" aria-hidden="true"></div>
+  </div>
+</Section>

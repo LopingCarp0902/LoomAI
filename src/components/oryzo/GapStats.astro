@@ -1,0 +1,166 @@
+---
+/**
+ * GapStats — "The AI gender gap"
+ * --------------------------------------------------------------------------
+ * Reverse-engineered from ORYZO's #sustainability section: a pinned / centered
+ * heading block (their sticky hero with eyebrow + pre-line + huge title + desc)
+ * followed by an o-grid of stat items, each carrying a BIG NUMBER.
+ *
+ * Loom translation (LIGHT / ivory surface):
+ *   - heading block: sticky on tall viewports so it lingers while the stat grid
+ *     scrolls past — mirrors ORYZO's pinned hero, but degrades to a plain block.
+ *   - stat grid: sm:grid-cols-2 lg:grid-cols-4. Each card = dashed hairline top
+ *     rule + big solid tabular numeral (gradient text fails contrast on ivory) +
+ *     label + mono citation. data-count-to drives a future count-up; the literal
+ *     final value is rendered so it's correct with zero JS.
+ */
+import Eyebrow from '../Eyebrow.astro';
+
+const stats = [
+  {
+    value: '29%',
+    countTo: '29',
+    suffix: '%',
+    label:
+      'of female-dominated occupations are exposed to generative AI — versus 16% of male-dominated ones.',
+    source: 'ILO, 2025',
+  },
+  {
+    value: '71%',
+    countTo: '71',
+    suffix: '%',
+    label: 'of AI-skilled workers are men. Only 29% are women — a 42-point gap.',
+    source: 'Forbes, 2024',
+  },
+  {
+    value: '22%',
+    countTo: '22',
+    suffix: '%',
+    label: "of AI professionals worldwide are women, by UNESCO's estimate.",
+    source: 'UNESCO',
+  },
+  {
+    value: '123 yrs',
+    countTo: '123',
+    suffix: ' yrs',
+    label: 'to reach gender parity in AI if current trends continue.',
+    source: 'Industry analysis',
+  },
+];
+---
+
+<!-- TODO(team): verify every statistic (29% / 71% / 22% / 123 yrs) and its source before launch. -->
+<section
+  id="gap-stats"
+  class="relative overflow-hidden bg-ivory text-ink py-section"
+  aria-labelledby="gap-stats-h"
+>
+  <div class="mx-auto max-w-content px-gutter">
+    <!-- Heading block — ORYZO's pinned hero, translated to an editorial sticky lockup -->
+    <div class="gap-hero relative lg:sticky lg:top-24 lg:z-10 mx-auto max-w-prose text-center">
+      <Eyebrow tone="ivory" class="justify-center">The AI gender gap</Eyebrow>
+
+      <h2
+        id="gap-stats-h"
+        class="mt-5 font-display text-h2 text-ink"
+      >
+        AI isn't gender-neutral. Right now it's leaving women behind on
+        <span class="text-thread-on-light">both sides.</span>
+      </h2>
+
+      <p class="mt-6 text-lead text-ink-muted">
+        Women are more exposed to having their jobs automated — and far less
+        represented among the people building AI. Without intervention, that gap
+        becomes permanent.
+      </p>
+    </div>
+
+    <!-- Stat grid — ORYZO's #sustainability-items o-grid of big-number cards -->
+    <ol
+      class="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4"
+      role="list"
+    >
+      {
+        stats.map((stat) => (
+          <li class="gap-stat group flex flex-col">
+            <hr class="hairline" data-on="light" />
+            <div
+              class="stat-num mt-6 font-display text-stat font-semibold tabular-nums leading-none text-ink"
+              data-count-to={stat.countTo}
+              data-suffix={stat.suffix}
+            >
+              {stat.value}
+            </div>
+            <p class="mt-5 text-ink">{stat.label}</p>
+            <p class="caption mt-auto pt-6 text-ink-muted">{stat.source}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Quiet entrance for the numerals. The hidden state is gated behind BOTH
+     prefers-reduced-motion AND a JS-added [data-armed] flag, so with no JS (or
+     reduced motion) the numerals are always visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-armed] .gap-stat .stat-num {
+      opacity: 0;
+      transform: translateY(0.4rem);
+      transition:
+        opacity var(--duration-reveal) var(--ease-out-soft),
+        transform var(--duration-reveal) var(--ease-out-soft);
+    }
+    [data-armed] .gap-stat.is-in .stat-num {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Progressive enhancement only: count-up + reveal when the card scrolls in.
+  // Without JS (or with reduced motion) the literal final values are already
+  // rendered and visible.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (reduceMotion.matches) {
+    const section = document.getElementById('gap-stats');
+    // Arm the hidden/animated state only now that JS is running.
+    section?.setAttribute('data-armed', '');
+    const cards = document.querySelectorAll<HTMLLIElement>('#gap-stats .gap-stat');
+
+    const countUp = (el: HTMLElement) => {
+      const target = Number(el.dataset.countTo ?? '0');
+      const suffix = el.dataset.suffix ?? '';
+      if (!Number.isFinite(target) || target <= 0) return;
+      const duration = 1100;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        // ease-out
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const card = entry.target as HTMLLIElement;
+          card.classList.add('is-in');
+          const num = card.querySelector<HTMLElement>('.stat-num');
+          if (num) countUp(num);
+          io.unobserve(card);
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    cards.forEach((card) => io.observe(card));
+  }
+</script>

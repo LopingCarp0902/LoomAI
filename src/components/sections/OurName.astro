@@ -1,0 +1,35 @@
+---
+import Section from '../Section.astro';
+---
+
+<Section id="our-name" tone="ink" labelledby="our-name-heading">
+  <h2
+    id="our-name-heading"
+    class="eyebrow inline-flex items-center gap-2.5 text-muted"
+  >
+    <span
+      class="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+      style="background-image: var(--gradient-thread)"
+      aria-hidden="true"></span>
+    <span>Our name</span>
+  </h2>
+
+  <figure class="mt-8 max-w-[26ch]">
+    <blockquote
+      class="font-display text-quote font-medium italic leading-[1.15] text-ivory"
+    >
+      “The engine <span class="text-thread">weaves algebraic patterns</span> just
+      as the loom weaves flowers and leaves.”
+    </blockquote>
+    <figcaption class="mt-6 text-[0.95rem] text-muted">
+      — Ada Lovelace, who wrote the first computer program, 1843
+    </figcaption>
+  </figure>
+
+  <p class="mt-10 max-w-prose text-lead text-ivory-dim">
+    The mechanical loom — long dismissed as women’s work — ran on punch cards,
+    and became the foundation that all of computing was built on. Ada Lovelace
+    saw it first. We took our name from that thread: a reminder that women were
+    there at the origin of code, and belong at the heart of what comes next.
+  </p>
+</Section>

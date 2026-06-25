@@ -1,0 +1,48 @@
+---
+/**
+ * Reusable section shell. Handles the ink/ivory light–dark alternation,
+ * vertical rhythm (py-section), side gutters, and the centred max-width
+ * container. Pass content as the default slot.
+ */
+interface Props {
+  id?: string;
+  tone?: 'ink' | 'ivory' | 'ink-soft';
+  /** Set false to opt out of the centred max-width container (full-bleed). */
+  contain?: boolean;
+  class?: string;
+  /** Extra classes for the inner container. */
+  innerClass?: string;
+  labelledby?: string;
+}
+
+const {
+  id,
+  tone = 'ink',
+  contain = true,
+  class: className = '',
+  innerClass = '',
+  labelledby,
+} = Astro.props;
+
+const toneClass = {
+  ink: 'bg-ink text-ivory',
+  'ink-soft': 'bg-ink-soft text-ivory',
+  ivory: 'bg-ivory text-ink',
+}[tone];
+---
+
+<section
+  id={id}
+  class={`relative py-section ${toneClass} ${className}`}
+  aria-labelledby={labelledby}
+>
+  {
+    contain ? (
+      <div class={`mx-auto w-full max-w-content px-gutter ${innerClass}`}>
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )
+  }
+</section>

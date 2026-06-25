@@ -1,0 +1,22 @@
+---
+/**
+ * Editorial eyebrow / section tag — DM Mono uppercase label with the woven
+ * warm→cool dot. Pass `tone="ivory"` on light sections so the text uses the
+ * AA-safe darker muted (`muted` on ivory fails contrast).
+ */
+interface Props {
+  tone?: 'ink' | 'ivory';
+  class?: string;
+}
+const { tone = 'ink', class: className = '' } = Astro.props;
+const color = tone === 'ivory' ? 'text-ink-muted' : 'text-muted';
+---
+
+<p class={`eyebrow inline-flex items-center gap-2.5 ${color} ${className}`}>
+  <span
+    class="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+    style="background-image: var(--gradient-thread)"
+    aria-hidden="true"
+  ></span>
+  <span><slot /></span>
+</p>

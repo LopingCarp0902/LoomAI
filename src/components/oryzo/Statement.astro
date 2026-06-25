@@ -1,0 +1,168 @@
+---
+/**
+ * Statement — Loom's central thesis section ("The reckoning").
+ *
+ * Layout reverse-engineered from ORYZO's #ai section: a tall canvas dominated
+ * by one OVERSIZED display title, with small satellite pieces pinned around
+ * it — a tiny pre-heading up top, a sub/desc line, a hover-interactive element
+ * (ORYZO's "Try to hover hand" with a dashline), and a MONO DISCLAIMER pinned
+ * to the bottom-right corner attached to a dashline.
+ *
+ * ORYZO's interactive flourish was a hover-reactive hand SVG; Loom substitutes
+ * a built woven-thread SVG (no image assets exist) whose warm + cool strands
+ * gently separate/shift on hover. All motion is gated behind
+ * prefers-reduced-motion; the section is fully legible and operable without it.
+ *
+ * On large screens the satellites are absolutely positioned around the giant
+ * title (faithful to ORYZO's pinned composition). On small screens everything
+ * collapses to a clean reading order so nothing overlaps or clips.
+ */
+import Eyebrow from '../Eyebrow.astro';
+---
+
+<section
+  id="statement"
+  class="relative overflow-hidden bg-ink text-ivory py-section"
+  aria-labelledby="statement-h"
+>
+  <div class="mx-auto max-w-content px-gutter">
+    <!-- Eyebrow / pre-heading row -->
+    <div class="flex flex-col gap-4">
+      <Eyebrow>The reckoning</Eyebrow>
+
+      <!-- Tiny pre-heading above the giant title (ORYZO #ai-pre) -->
+      <p
+        class="font-mono text-[0.95rem] uppercase tracking-[0.06em] text-muted sm:text-base"
+      >
+        AI is rewriting every job.
+      </p>
+    </div>
+
+    <!-- Composition canvas: the giant title dominates; satellites pin around it
+         on large screens, stack cleanly on small ones. -->
+    <div class="relative mt-10 sm:mt-14 lg:mt-20">
+      <!-- GIANT display title (ORYZO #ai-title) -->
+      <h2
+        id="statement-h"
+        class="relative max-w-[16ch] font-display font-semibold leading-[0.95] tracking-[-0.018em] text-[clamp(3rem,11vw,9rem)]"
+      >
+        So who gets to <span class="text-thread">write&nbsp;it?</span><sup
+          class="top-[-0.05em] ml-[0.05em] align-super text-[0.34em] text-thread-warm"
+          >*</sup
+        >
+      </h2>
+
+      <!-- Lower band: interactive thread visual + desc, mirroring ORYZO's
+           #ai-instruction (left) and #ai-desc (right) at ~80% height. -->
+      <div
+        class="mt-12 flex flex-col gap-10 sm:mt-16 lg:mt-24 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
+      >
+        <!-- Interactive woven-thread element (replaces ORYZO's hover-hand).
+             A column: SVG over a dashline over a small mono label. -->
+        <div
+          class="thread-fig group order-2 flex w-full max-w-[14rem] flex-col items-start gap-3 lg:order-1"
+          aria-hidden="true"
+        >
+          <svg
+            class="thread-svg h-16 w-28 overflow-visible"
+            viewBox="0 0 112 64"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="statement-warm" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff5c39"></stop>
+                <stop offset="100%" stop-color="#ff8a6b"></stop>
+              </linearGradient>
+              <linearGradient id="statement-cool" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9b6bff"></stop>
+                <stop offset="100%" stop-color="#7c5cff"></stop>
+              </linearGradient>
+            </defs>
+            <!-- warm (human) strand — drifts up on hover -->
+            <path
+              class="strand strand--warm"
+              d="M2,32 C28,12 84,52 110,30"
+              stroke="url(#statement-warm)"
+              stroke-width="2"
+              stroke-linecap="round"
+            ></path>
+            <!-- cool (machine) strand — drifts down on hover -->
+            <path
+              class="strand strand--cool"
+              d="M2,32 C28,52 84,12 110,34"
+              stroke="url(#statement-cool)"
+              stroke-width="2"
+              stroke-linecap="round"
+            ></path>
+            <!-- faint woven cross-threads -->
+            <path
+              class="strand strand--weft"
+              d="M2,32 C40,28 72,36 110,32"
+              stroke="#7c5cff"
+              stroke-width="0.75"
+              stroke-dasharray="2 5"
+              opacity="0.5"
+            ></path>
+          </svg>
+
+          <div class="hairline w-full"></div>
+
+          <p class="caption">
+            Two strands. Hover to pull them apart.
+          </p>
+        </div>
+
+        <!-- Desc / sub line (ORYZO #ai-desc) -->
+        <p
+          class="order-1 max-w-[34ch] text-lead text-ivory-dim lg:order-2 lg:text-right"
+        >
+          AI fills the gaps we leave it. Leave women out of the room now, and
+          the technology — and the power that comes with it — gets built
+          without them.
+        </p>
+      </div>
+    </div>
+
+    <!-- Mono disclaimer pinned bottom-right, attached to a dashline
+         (ORYZO #ai-disclaimer-wrapper). -->
+    <div
+      class="mt-16 ml-auto w-full max-w-[22rem] text-right sm:mt-20 lg:mt-24"
+    >
+      <div class="hairline ml-auto w-2/3"></div>
+      <p class="caption mt-3">
+        * Today, just 22% of AI professionals are women.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hover/focus pulls the warm + cool strands apart — the human and machine
+     threads "separate." Motion-gated; without motion the woven SVG is fully
+     visible and the section reads identically. */
+  @media (prefers-reduced-motion: no-preference) {
+    .strand {
+      transition: transform 280ms var(--ease-out-soft);
+    }
+    .thread-fig:hover .strand--warm,
+    .thread-fig:focus-visible .strand--warm {
+      transform: translateY(-4px);
+    }
+    .thread-fig:hover .strand--cool,
+    .thread-fig:focus-visible .strand--cool {
+      transform: translateY(4px);
+    }
+    .thread-fig:hover .strand--weft,
+    .thread-fig:focus-visible .strand--weft {
+      transform: scaleX(1.02);
+      opacity: 0.25;
+    }
+    .thread-fig .strand--weft {
+      transition:
+        transform 280ms var(--ease-out-soft),
+        opacity 280ms var(--ease-out-soft);
+    }
+  }
+</style>

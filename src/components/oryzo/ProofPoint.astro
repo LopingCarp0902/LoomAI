@@ -1,0 +1,131 @@
+---
+/**
+ * ProofPoint — Loom "Always free" proof section.
+ *
+ * Layout reverse-engineered from ORYZO's #grip section: a centred header
+ * (eyebrow + h2 + desc) sitting above a prominent ZOOM/DETAIL card that
+ * displays one big figure with a label overlay. ORYZO showed a satirical
+ * "friction coefficient" on a product photo; Loom substitutes a truthful
+ * "$0 cost to every learner" figure on a built CSS/SVG thread visual
+ * (no image assets exist). The card carries the .media-glow + .media-border
+ * treatment and intensifies on hover, gated behind prefers-reduced-motion.
+ */
+import Eyebrow from '../Eyebrow.astro';
+---
+
+<section
+  id="proof"
+  class="relative overflow-hidden bg-ink-soft text-ivory py-section"
+  aria-labelledby="proof-h"
+>
+  <div class="mx-auto max-w-content px-gutter">
+    <!-- Header — centred header stack, mirroring #grip-header -->
+    <div class="mx-auto flex max-w-prose flex-col items-center text-center">
+      <Eyebrow>No catch</Eyebrow>
+
+      <h2 id="proof-h" class="mt-5 text-h2 text-balance">
+        Always free. For every learner. Forever.
+      </h2>
+
+      <p class="mt-6 text-lead text-ivory-dim text-balance">
+        Loom never charges a learner — not for a course, not for mentorship,
+        not for placement support. Partners fund all of it.
+      </p>
+    </div>
+
+    <!-- Zoom / detail card — the prominent figure (mirrors #grip-zoom-box) -->
+    <div class="mt-14 flex justify-center sm:mt-16">
+      <figure
+        class="zoom-card group relative w-full max-w-[34rem] rounded-panel bg-ink p-px transition-transform duration-300 ease-out-soft will-change-transform motion-reduce:transform-none"
+      >
+        <!-- warm→cool glow + inset ring, layered inside the relative card -->
+        <span class="media-glow" aria-hidden="true"></span>
+        <span class="media-border" aria-hidden="true"></span>
+
+        <div
+          class="relative z-10 overflow-hidden rounded-panel bg-ink-soft px-8 py-12 sm:px-12 sm:py-14"
+        >
+          <!-- Built thread visual standing in for ORYZO's product photo -->
+          <svg
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 w-full opacity-[0.22]"
+            viewBox="0 0 400 200"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="proof-thread" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff5c39"></stop>
+                <stop offset="100%" stop-color="#7c5cff"></stop>
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,150 C100,90 300,210 400,140"
+              fill="none"
+              stroke="url(#proof-thread)"
+              stroke-width="1.5"
+            ></path>
+            <path
+              d="M0,170 C120,120 280,230 400,160"
+              fill="none"
+              stroke="url(#proof-thread)"
+              stroke-width="1"
+              stroke-dasharray="3 4"
+            ></path>
+            <path
+              d="M0,130 C90,70 320,190 400,120"
+              fill="none"
+              stroke="url(#proof-thread)"
+              stroke-width="0.75"
+              stroke-dasharray="1 6"
+            ></path>
+          </svg>
+
+          <!-- Big figure -->
+          <div class="relative flex flex-col items-center text-center">
+            <span class="eyebrow text-muted">Cost to every learner</span>
+
+            <span
+              class="zoom-figure mt-3 block font-display text-stat font-semibold leading-none text-thread"
+            >
+              $0
+            </span>
+
+            <figcaption class="caption mt-4 max-w-[26ch]">
+              Funded entirely by our partners.
+            </figcaption>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hover intensifies the card scale + glow — motion-gated below.
+     Without motion the card is fully visible and the figure is legible. */
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom-card:hover,
+    .zoom-card:focus-within {
+      transform: scale(1.02);
+    }
+    /* lift the media-glow pulse on hover for the warm→cool bloom */
+    .zoom-card:hover .media-glow,
+    .zoom-card:focus-within .media-glow {
+      --pulse: 1;
+      opacity: 1;
+    }
+    .zoom-card .media-glow {
+      transition:
+        opacity 300ms var(--ease-out-soft),
+        filter 300ms var(--ease-out-soft);
+    }
+    .zoom-figure {
+      transition: transform 300ms var(--ease-out-soft);
+    }
+    .zoom-card:hover .zoom-figure,
+    .zoom-card:focus-within .zoom-figure {
+      transform: scale(1.04);
+    }
+  }
+</style>

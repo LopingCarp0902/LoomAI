@@ -1,0 +1,50 @@
+---
+/**
+ * CTA button. Renders an <a> when `href` is set, otherwise a <button>.
+ * Variants:
+ *   primary — warm thread fill, dark text, lift + warm shadow bloom on hover
+ *   ghost   — hairline outline, inherits text color, subtle fill on hover
+ *   cool    — cool thread fill (machine/secondary emphasis)
+ * `magnetic` tags the element for the Phase-3 ~6px magnetic-pull interaction.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost' | 'cool';
+  magnetic?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  magnetic = variant === 'primary',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-pill px-7 py-3.5 text-[0.95rem] font-semibold leading-none no-underline will-change-transform transition-[transform,box-shadow,border-color,background-color,color] duration-200 ease-out-soft hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none';
+
+const variants = {
+  primary:
+    'bg-thread-warm text-ink hover:shadow-[0_12px_34px_-10px_rgb(255_92_57_/_0.7)]',
+  cool: 'bg-thread-cool text-ivory hover:shadow-[0_12px_34px_-10px_rgb(124_92_255_/_0.7)]',
+  ghost:
+    'border border-ivory/25 text-current hover:border-ivory/55 hover:bg-ivory/[0.06]',
+}[variant];
+
+const cls = `${base} ${variants} ${className}`;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  class={cls}
+  data-magnetic={magnetic ? '' : undefined}
+  {...rest}
+>
+  <span class="magnetic-inner inline-flex items-center gap-2">
+    <slot />
+  </span>
+</Tag>

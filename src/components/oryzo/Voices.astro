@@ -1,0 +1,184 @@
+---
+/**
+ * Voices — Loom learner & partner testimonials.
+ *
+ * Layout reverse-engineered from ORYZO's #testimonies "Rating & Reviews"
+ * table: a header row (title on the left + a centred group carrying a count
+ * label and an aggregate rating + a right-aligned label), a dashed rule, then
+ * a LIST of rows each laid out as `display:flex; justify-content:space-between`
+ * — left column holds the rating, a big serif pull-quote with one highlighted
+ * phrase, and the author name + descriptor pinned to the bottom; right column
+ * is a 4:3 thumbnail. Rows are separated by dashed hairlines.
+ *
+ * Loom substitutions (no image assets exist, satire removed):
+ *   - star ratings  → a small woven-mark gradient chip (built SVG, no photos)
+ *   - photo thumb   → a gradient panel with the author's initial + a label
+ *   - highlight span → .text-thread gradient phrase (dark surface only)
+ *
+ * Static, no client JS. Hover transitions are pure CSS (≤300ms ease-out-soft).
+ */
+import Eyebrow from '../Eyebrow.astro';
+
+// TODO(team): replace with real, consented learner/partner quotes.
+const voices = [
+  {
+    rating: 'Outcome',
+    before: 'I went from ',
+    highlight: 'terrified of AI',
+    after: ' to using it every day at work.',
+    name: 'Amara O.',
+    desc: 'Admin coordinator → AI-literate',
+    initial: 'A',
+  },
+  {
+    rating: 'Outcome',
+    before: 'Loom gave me a ',
+    highlight: 'craft I can charge for',
+    after: ' — prompt engineering changed my income.',
+    name: 'Priya N.',
+    desc: 'Freelance writer → Prompt engineer',
+    initial: 'P',
+  },
+  {
+    rating: 'Partner',
+    before: 'Funding Loom is the ',
+    highlight: 'clearest impact',
+    after: ' we report to our board.',
+    name: 'Director',
+    desc: '(placeholder) Foundation',
+    initial: 'F',
+  },
+  {
+    rating: 'Outcome',
+    before: "I never thought 'AI engineer' could mean ",
+    highlight: 'someone like me',
+    after: '.',
+    name: 'Lena K.',
+    desc: 'Career-changer',
+    initial: 'L',
+  },
+];
+---
+
+<section
+  id="voices"
+  class="relative overflow-hidden bg-ink text-ivory py-section"
+  aria-labelledby="voices-h"
+>
+  <div class="mx-auto max-w-content px-gutter">
+    <!-- Header stack (mirrors #testimonies-hero: title left, descriptor offset) -->
+    <div
+      class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+    >
+      <div class="max-w-prose">
+        <Eyebrow>Voices</Eyebrow>
+        <h2 id="voices-h" class="mt-5 text-h2 text-balance">
+          Women already finding their place in AI.
+        </h2>
+      </div>
+      <p class="caption md:text-right md:pb-1">
+        Do not take our word for it — hear it from the people who lived it.
+      </p>
+    </div>
+
+    <!-- Table header row (mirrors #testimonies-table-header) -->
+    <div
+      class="mt-14 flex flex-col gap-4 sm:mt-16 md:flex-row md:items-center md:justify-between"
+    >
+      <p class="eyebrow text-ivory">Stories</p>
+
+      <div class="flex items-center gap-3 text-muted">
+        <span class="eyebrow">Learner &amp; partner stories [ placeholder ]</span>
+        <!-- aggregate "rating" → woven-mark gradient chip (replaces star row) -->
+        <span
+          class="inline-flex items-center gap-2 rounded-pill border border-ivory/15 bg-ink-soft px-3 py-1"
+        >
+          <svg
+            width="16"
+            height="14"
+            viewBox="0 0 32 28"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M2 8.5C8 1.5 12 1.5 16 14C20 26.5 24 26.5 30 19.5"
+              stroke="var(--color-thread-warm)"
+              stroke-width="3"
+              stroke-linecap="round"></path>
+            <path
+              d="M2 19.5C8 26.5 12 26.5 16 14C20 1.5 24 1.5 30 8.5"
+              stroke="var(--color-thread-cool)"
+              stroke-width="3"
+              stroke-linecap="round"></path>
+          </svg>
+          <span class="font-mono text-[0.72rem] tracking-wide text-ivory-dim"
+            >woven</span
+          >
+        </span>
+      </div>
+
+      <p class="eyebrow text-muted md:text-right">Voices of Loom</p>
+    </div>
+
+    <hr class="hairline mt-6" aria-hidden="true" />
+
+    <!-- Testimonial list — dashline-separated rows -->
+    <ul class="m-0 list-none p-0">
+      {
+        voices.map((v) => (
+          <li>
+            <article
+              class="group flex flex-col gap-8 py-9 md:flex-row md:items-stretch md:justify-between md:gap-10"
+            >
+              {/* Left column: rating chip → quote → author pinned bottom */}
+              <div class="flex flex-1 flex-col md:max-w-[34rem]">
+                <p class="eyebrow flex items-center gap-2 text-thread-warm">
+                  <span
+                    class="inline-block h-1.5 w-1.5 rounded-full"
+                    style="background-image: var(--gradient-thread)"
+                    aria-hidden="true"
+                  />
+                  {v.rating}
+                </p>
+
+                <blockquote
+                  class="mt-4 font-display text-quote leading-[1.08] text-balance"
+                >
+                  &ldquo;{v.before}
+                  <span class="text-thread">{v.highlight}</span>
+                  {v.after}&rdquo;
+                </blockquote>
+
+                <footer class="mt-auto pt-7">
+                  <p class="font-mono text-[0.95rem] font-medium text-ivory">
+                    {v.name}
+                  </p>
+                  <p class="caption mt-1">{v.desc}</p>
+                </footer>
+              </div>
+
+              {/* Right column: gradient/initial chip (replaces photo thumbnail) */}
+              <div
+                class="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-card bg-ink-soft md:w-[30%] md:max-w-[18rem]"
+                aria-hidden="true"
+              >
+                <span
+                  class="absolute inset-0 opacity-30 transition-opacity duration-300 ease-out-soft group-hover:opacity-55"
+                  style="background-image: var(--gradient-thread)"
+                />
+                <span
+                  class="absolute inset-0 grid place-items-center font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-none text-ivory/90"
+                >
+                  {v.initial}
+                </span>
+                <span class="media-border" />
+              </div>
+            </article>
+            <hr class="hairline" aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

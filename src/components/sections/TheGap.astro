@@ -1,0 +1,46 @@
+---
+import Section from '../Section.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { GAP_STATS } from '../../consts';
+---
+
+<Section id="gap" tone="ivory" labelledby="gap-heading">
+  <Eyebrow tone="ivory">The AI gender gap</Eyebrow>
+
+  <h2 id="gap-heading" class="mt-5 max-w-[22ch] text-h2 text-balance">
+    AI isn’t gender-neutral. Right now, it’s leaving women behind on both sides.
+  </h2>
+
+  <p class="mt-6 max-w-prose text-lead text-ink-muted">
+    Women are more exposed to having their jobs automated — and far less
+    represented among the people building AI. Without intervention, that gap
+    widens into a permanent divide.
+  </p>
+
+  <ul class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      GAP_STATS.map((stat) => (
+        <li class="flex flex-col">
+          <div class="hairline" data-on="light"></div>
+          <p class="mt-5 text-stat font-display font-medium leading-none text-ink">
+            <span
+              class="js-countup tabular-nums"
+              data-count-to={stat.value}
+              data-suffix={stat.suffix}
+            >
+              {stat.value}
+            </span><span class="align-baseline text-[0.5em] font-sans font-semibold tracking-tight">
+              {stat.suffix}
+            </span>
+          </p>
+          <p class="mt-5 max-w-[34ch] text-[0.95rem] leading-relaxed text-ink">
+            {stat.label}
+          </p>
+          <p class="mt-3 font-mono text-[0.72rem] uppercase tracking-wider text-ink-muted">
+            {stat.source}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

@@ -1,0 +1,247 @@
+---
+/**
+ * SocialGallery — Loom "Why Loom" section.
+ *
+ * Reverse-engineered from ORYZO's #social-content: a pinned horizontal row of
+ * social cards (image bg + title + note) with per-item parallax. Here it is a
+ * horizontal scroll-snap gallery (.h-gallery) of tall panel cards inside a
+ * dashed editorial frame. ORYZO's photo backgrounds are replaced with built
+ * CSS gradient / ink-soft surfaces (NO images) varying along warm→cool. Each
+ * card keeps a `data-offset` (0–1) so a later phase can wire up parallax;
+ * a tiny reduced-motion-gated script translates the inner surface by that
+ * offset as the row scrolls. Fully usable with zero motion.
+ */
+import Eyebrow from '../Eyebrow.astro';
+
+interface Card {
+  id: string;
+  title: string;
+  note: string;
+  offset: number; // 0–1, parallax depth hint (mirrors ORYZO data-offset)
+  surface: string; // background style for the card media
+  ring: string; // inset accent ring color
+  glyph: 'free' | 'open' | 'clock' | 'link' | 'weave';
+}
+
+const cards: Card[] = [
+  {
+    id: 'always-free',
+    title: 'Always free',
+    note: 'No cost to any learner, ever. Partners fund it.',
+    offset: 0.18,
+    surface:
+      'background-image: linear-gradient(155deg, rgba(255,92,57,0.32) 0%, rgba(255,92,57,0.08) 55%, rgba(35,31,51,0.9) 100%);',
+    ring: 'box-shadow: inset 0 0 0 1px rgb(255 92 57 / 0.35);',
+    glyph: 'free',
+  },
+  {
+    id: 'no-prereqs',
+    title: 'No prerequisites',
+    note: 'Start from wherever you are today. No degree, no code required.',
+    offset: 0.62,
+    surface:
+      'background-image: linear-gradient(160deg, rgba(255,92,57,0.22) 0%, rgba(124,92,255,0.16) 70%, rgba(35,31,51,0.9) 100%);',
+    ring: 'box-shadow: inset 0 0 0 1px rgb(255 140 110 / 0.3);',
+    glyph: 'open',
+  },
+  {
+    id: 'on-your-schedule',
+    title: 'On your schedule',
+    note: 'Learn around work and life — at your own pace.',
+    offset: 0.4,
+    surface: 'background-image: var(--gradient-spectrum); opacity: 1;',
+    ring: 'box-shadow: inset 0 0 0 1px rgb(200 160 200 / 0.32);',
+    glyph: 'clock',
+  },
+  {
+    id: 'real-mentorship',
+    title: 'Real mentorship',
+    note: 'Direct connections into AI jobs, not just courses.',
+    offset: 0.74,
+    surface:
+      'background-image: linear-gradient(160deg, rgba(124,92,255,0.3) 0%, rgba(255,92,57,0.12) 75%, rgba(35,31,51,0.9) 100%);',
+    ring: 'box-shadow: inset 0 0 0 1px rgb(124 92 255 / 0.34);',
+    glyph: 'link',
+  },
+  {
+    id: 'warm-cool',
+    title: 'Warm → cool',
+    note: 'From human skills to machine ones, woven together.',
+    offset: 0.3,
+    surface: 'background-image: var(--gradient-thread);',
+    ring: 'box-shadow: inset 0 0 0 1px rgb(124 92 255 / 0.4);',
+    glyph: 'weave',
+  },
+];
+---
+
+<section
+  id="social-content"
+  class="relative overflow-hidden bg-ink text-ivory py-section"
+  aria-labelledby="social-content-h"
+>
+  <div class="mx-auto max-w-content px-gutter">
+    <!-- Section header -->
+    <div class="max-w-prose">
+      <Eyebrow tone="ink">Why Loom</Eyebrow>
+      <h2
+        id="social-content-h"
+        class="font-display text-h2 mt-4 text-balance"
+      >
+        A path built for where you actually are.
+      </h2>
+    </div>
+
+    <div class="hairline mt-8" role="presentation"></div>
+  </div>
+
+  <!-- Dashed editorial frame around the scroller (mirrors ORYZO's pinned
+       dashline border). Full-bleed: breaks out of max-w-content. -->
+  <div class="relative mt-10">
+    <div
+      class="pointer-events-none absolute inset-x-gutter inset-y-2 hidden rounded-panel border border-dashed border-ivory/25 md:block"
+      aria-hidden="true"
+    >
+    </div>
+
+    <!-- Horizontal scroll-snap gallery -->
+    <div
+      id="social-gallery"
+      class="h-gallery scroll-px-gutter px-gutter pb-4 pt-2"
+      tabindex="0"
+      role="group"
+      aria-label="Why Loom — scrollable reasons"
+    >
+      {
+        cards.map((card) => (
+          <article
+            class="social-card group relative flex h-[clamp(20rem,52vh,28rem)] w-[clamp(15rem,66vw,20rem)] flex-col justify-end overflow-hidden rounded-panel"
+            data-id={card.id}
+            data-offset={card.offset}
+          >
+            {/* Built media surface (replaces ORYZO photo bg) — translated for parallax */}
+            <span
+              class="card-media absolute inset-0 scale-110"
+              style={card.surface}
+              aria-hidden="true"
+            />
+            {/* Inset accent ring varying along warm→cool */}
+            <span
+              class="absolute inset-0 rounded-panel"
+              style={card.ring}
+              aria-hidden="true"
+            />
+            {/* Legibility scrim over the lower text block */}
+            <span
+              class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent"
+              aria-hidden="true"
+            />
+
+            {/* Decorative woven glyph (top-left, like ORYZO's per-card motif) */}
+            <span
+              class="absolute left-5 top-5 text-ivory/70"
+              aria-hidden="true"
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                {card.glyph === 'free' && (
+                  <>
+                    <circle cx="16" cy="16" r="11" />
+                    <path d="M11 16h10M16 11v10" />
+                  </>
+                )}
+                {card.glyph === 'open' && (
+                  <>
+                    <path d="M6 22V12a10 6 0 0 1 20 0" />
+                    <path d="M6 22h20" />
+                  </>
+                )}
+                {card.glyph === 'clock' && (
+                  <>
+                    <circle cx="16" cy="16" r="11" />
+                    <path d="M16 9v7l5 3" />
+                  </>
+                )}
+                {card.glyph === 'link' && (
+                  <>
+                    <path d="M13 19l6-6" />
+                    <path d="M11 21a4 4 0 0 1 0-6l2-2" />
+                    <path d="M21 11a4 4 0 0 1 0 6l-2 2" />
+                  </>
+                )}
+                {card.glyph === 'weave' && (
+                  <>
+                    <path d="M6 11c5 0 5 10 10 10s5-10 10-10" />
+                    <path d="M6 21c5 0 5-10 10-10s5 10 10 10" />
+                  </>
+                )}
+              </svg>
+            </span>
+
+            {/* Title + note (over the surface, mirrors ORYZO title/note) */}
+            <div class="relative z-1 p-6">
+              <h3 class="font-display text-h4 leading-tight">{card.title}</h3>
+              <p class="mt-2 text-sm text-ivory-dim">{card.note}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-content px-gutter">
+    <p class="caption mt-4 flex items-center gap-2" aria-hidden="true">
+      Scroll <span>&rarr;</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  // Per-item parallax, mirroring ORYZO's data-offset scrub — strictly
+  // progressive enhancement: gated behind reduced-motion + only runs when the
+  // row actually overflows. Cards are fully visible/usable without it.
+  const gallery = document.getElementById('social-gallery');
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (gallery && motionOK.matches) {
+    const items = Array.from(
+      gallery.querySelectorAll<HTMLElement>('.social-card'),
+    );
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const max = gallery.scrollWidth - gallery.clientWidth;
+      if (max <= 0) return;
+      const progress = gallery.scrollLeft / max; // 0 → 1
+      for (const item of items) {
+        const media = item.querySelector<HTMLElement>('.card-media');
+        if (!media) continue;
+        const offset = parseFloat(item.dataset.offset ?? '0');
+        // Shift the media within its overscaled (scale-110) box.
+        const shift = (progress - 0.5) * offset * 36; // px, subtle
+        media.style.transform = `scale(1.1) translateX(${shift.toFixed(2)}px)`;
+      }
+    };
+
+    gallery.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>
